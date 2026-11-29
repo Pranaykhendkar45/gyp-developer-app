@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Har user sirf apni profile padh aur badal sakta hai.
+    match /profiles/{userId} {
+      allow get: if signedIn() && request.auth.uid == userId;
+      allow create, update: if signedIn() && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['name', 'skills', 'experience', 'contact'])
+        && request.resource.data.keys().hasAll(['name', 'skills', 'experience', 'contact'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.skills is list
+        && request.resource.data.skills.size() <= 30
+        && request.resource.data.experience is string
+        && request.resource.data.experience.size() <= 1000
+        && request.resource.data.contact is string
+        && request.resource.data.contact.size() <= 100;
+    }
+
+    // Projects app se sirf padhe ja sakte hain.
+    match /projects/{projectId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // Sirf apni application. update/delete allowed nahi, isliye duplicate bhi nahi.
+    match /applications/{applicationId} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['userId', 'projectId', 'createdAt'])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.projectId is string
+        && applicationId == request.auth.uid + '_' + request.resource.data.projectId
+        && request.resource.data.createdAt == request.time
+        && exists(/databases/$(database)/documents/projects/$(request.resource.data.projectId))
+        && exists(/databases/$(database)/documents/profiles/$(request.auth.uid));
+    }
+  }
+}
