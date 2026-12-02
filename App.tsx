@@ -27,7 +27,7 @@ function Navigator() {
     <Stack.Navigator>
       {user ? (
         <>
-          <Stack.Screen name="Projects" component={ProjectsScreen} options={{ title: 'Projects' }} />
+          <Stack.Screen name="Projects" component={ProjectsScreen} options={{ headerShown: false }} />
           <Stack.Screen name="ProjectDetails" component={ProjectDetailsScreen} options={{ title: 'Project details' }} />
           <Stack.Screen name="Profile" component={ProfileScreen} options={{ title: 'My profile' }} />
         </>
@@ -47,7 +47,7 @@ export default function App() {
       <AuthProvider>
         <NavigationContainer theme={theme}>
           <Navigator />
-          <StatusBar style="dark" />
+          <StatusBar style="auto" />
         </NavigationContainer>
       </AuthProvider>
     </SafeAreaProvider>

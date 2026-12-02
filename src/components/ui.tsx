@@ -1,7 +1,7 @@
 import {
   ActivityIndicator, Pressable, StyleSheet, Text, TextInput, TextInputProps, View,
 } from 'react-native';
-import { colors } from '../theme';
+import { colors, shadow } from '../theme';
 
 type ButtonProps = {
   title: string;
@@ -91,8 +91,19 @@ const styles = StyleSheet.create({
   label: { color: colors.text, fontWeight: '600', marginBottom: 8 },
   input: {
     backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border,
-    borderRadius: 10, padding: 12, fontSize: 16, color: colors.text,
+    borderRadius: 14, padding: 14, fontSize: 16, color: colors.text,
   },
   center: { flex: 1, justifyContent: 'center', padding: 24, gap: 16 },
   message: { textAlign: 'center', color: colors.muted, fontSize: 16 },
 });
+
+// Project ke naam ka pehla akshar, rang title se tay hota hai.
+const tints = ['#0B6E4F', '#1D5FA8', '#8A4B08', '#6B3FA0', '#A3324A', '#3F6B1E'];
+export function Avatar({ label, size = 48 }: { label: string; size?: number }) {
+  const sum = [...label].reduce((a, c) => a + c.charCodeAt(0), 0);
+  return (
+    <View style={{ width: size, height: size, borderRadius: size / 3, backgroundColor: tints[sum % tints.length], alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ color: '#fff', fontWeight: '600', fontSize: size * 0.4 }}>{(label.trim()[0] ?? '?').toUpperCase()}</Text>
+    </View>
+  );
+}

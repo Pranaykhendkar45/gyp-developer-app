@@ -1,13 +1,13 @@
 import { useFocusEffect } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useCallback, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AppliedBadge, Button, Loading, Message, SkillChips } from '../components/ui';
+import { AppliedBadge, Avatar, Button, Loading, Message, SkillChips } from '../components/ui';
 import { useAuth } from '../context/AuthContext';
 import { applyToProject, getAppliedIds, getProfile } from '../services/data';
 import { errorMessage } from '../services/errors';
-import { colors } from '../theme';
+import { colors, shadow } from '../theme';
 import type { RootStackParamList } from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ProjectDetails'>;
@@ -62,23 +62,52 @@ export default function ProjectDetailsScreen({ route, navigation }: Props) {
   if (error) return <Message text={error} onRetry={load} />;
 
   return (
-    <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 20 }]}>
-      <Text style={styles.title}>{project.title}</Text>
-      <Text style={styles.body}>{project.description}</Text>
-      <Text style={styles.label}>Required skills</Text>
-      <SkillChips skills={project.skills} />
-      <Text style={styles.label}>Budget</Text>
-      <Text style={styles.body}>{project.budget}</Text>
-      <Text style={styles.label}>Duration</Text>
-      <Text style={styles.body}>{project.duration}</Text>
-      {applied ? <AppliedBadge /> : <Button title="Apply now" onPress={apply} loading={busy} />}
-    </ScrollView>
+    <View style={styles.flex}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.top}>
+          <Avatar label={project.title} size={64} />
+          <Text style={styles.title}>{project.title}</Text>
+        </View>
+        <View style={styles.tiles}>
+          <View style={styles.tile}>
+            <Text style={styles.tileLabel}>Budget</Text>
+            <Text style={styles.tileValue}>{project.budget}</Text>
+          </View>
+          <View style={styles.tile}>
+            <Text style={styles.tileLabel}>Duration</Text>
+            <Text style={styles.tileValue}>{project.duration}</Text>
+          </View>
+        </View>
+        <View style={styles.section}>
+          <Text style={styles.heading}>About this project</Text>
+          <Text style={styles.body}>{project.description}</Text>
+        </View>
+        <View style={styles.section}>
+          <Text style={styles.heading}>Required skills</Text>
+          <SkillChips skills={project.skills} />
+        </View>
+      </ScrollView>
+      <View style={[styles.footer, { paddingBottom: insets.bottom + 12 }]}>
+        {applied ? <AppliedBadge /> : <Button title="Apply now" onPress={apply} loading={busy} />}
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 20, gap: 8 },
-  title: { fontSize: 24, fontWeight: '600', color: colors.text },
-  label: { fontWeight: '600', color: colors.muted, marginTop: 12 },
-  body: { fontSize: 16, color: colors.text, lineHeight: 23, marginBottom: 4 },
+  flex: { flex: 1 },
+  content: { padding: 16, gap: 16 },
+  top: { alignItems: 'center', gap: 12, paddingVertical: 8 },
+  title: { fontSize: 24, fontWeight: '600', color: colors.text, textAlign: 'center' },
+  tiles: { flexDirection: 'row', gap: 12 },
+  tile: { flex: 1, backgroundColor: colors.card, borderRadius: 16, padding: 16, ...shadow },
+  tileLabel: { color: colors.muted, fontSize: 13 },
+  tileValue: { color: colors.primary, fontSize: 18, fontWeight: '600', marginTop: 4 },
+  section: { backgroundColor: colors.card, borderRadius: 20, padding: 16, gap: 12, ...shadow },
+  heading: { fontSize: 16, fontWeight: '600', color: colors.text },
+  body: { fontSize: 16, color: colors.text, lineHeight: 24 },
+  footer: {
+    padding: 16, backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: colors.border,
+    alignItems: 'stretch', justifyContent: 'center',
+  },
 });
