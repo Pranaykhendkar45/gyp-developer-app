@@ -53,7 +53,7 @@ export default function AuthForm({ title, submitLabel, switchLabel, onSubmit, on
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   content: { flexGrow: 1, justifyContent: 'center', padding: 24 },
-  title: { fontSize: 28, fontWeight: '700', color: colors.text, marginBottom: 24 },
+  title: { fontSize: 28, fontWeight: '600', color: colors.text, marginBottom: 24 },
   error: { color: colors.error, marginBottom: 12 },
   link: { color: colors.primary, textAlign: 'center', padding: 16, fontWeight: '600' },
 });

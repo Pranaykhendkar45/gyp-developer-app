@@ -7,7 +7,7 @@ import type { RootStackParamList } from '../types';
 export default function LoginScreen({ navigation }: NativeStackScreenProps<RootStackParamList, 'Login'>) {
   return (
     <AuthForm
-      title="Welcome back"
+      title="Log in to find projects"
       submitLabel="Log in"
       switchLabel="New here? Create an account"
       onSubmit={(email, password) => signInWithEmailAndPassword(auth, email, password)}

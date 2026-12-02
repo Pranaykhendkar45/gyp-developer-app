@@ -43,3 +43,8 @@ yarn-error.*
 # secrets
 serviceAccountKey.json
 .env
+
+.claude/
+.agents/
+*adminsdk*.json
+*.zip

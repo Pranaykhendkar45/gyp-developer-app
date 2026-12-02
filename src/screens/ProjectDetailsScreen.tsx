@@ -3,7 +3,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useCallback, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, Loading, Message } from '../components/ui';
+import { AppliedBadge, Button, Loading, Message, SkillChips } from '../components/ui';
 import { useAuth } from '../context/AuthContext';
 import { applyToProject, getAppliedIds, getProfile } from '../services/data';
 import { errorMessage } from '../services/errors';
@@ -66,19 +66,19 @@ export default function ProjectDetailsScreen({ route, navigation }: Props) {
       <Text style={styles.title}>{project.title}</Text>
       <Text style={styles.body}>{project.description}</Text>
       <Text style={styles.label}>Required skills</Text>
-      <Text style={styles.body}>{project.skills.join(', ')}</Text>
+      <SkillChips skills={project.skills} />
       <Text style={styles.label}>Budget</Text>
       <Text style={styles.body}>{project.budget}</Text>
       <Text style={styles.label}>Duration</Text>
       <Text style={styles.body}>{project.duration}</Text>
-      <Button title={applied ? '✓ Applied' : 'Apply now'} onPress={apply} loading={busy} disabled={applied} />
+      {applied ? <AppliedBadge /> : <Button title="Apply now" onPress={apply} loading={busy} />}
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   content: { padding: 20, gap: 8 },
-  title: { fontSize: 24, fontWeight: '700', color: colors.text },
-  label: { fontWeight: '700', color: colors.muted, marginTop: 12 },
+  title: { fontSize: 24, fontWeight: '600', color: colors.text },
+  label: { fontWeight: '600', color: colors.muted, marginTop: 12 },
   body: { fontSize: 16, color: colors.text, lineHeight: 23, marginBottom: 4 },
 });

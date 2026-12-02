@@ -5,5 +5,6 @@ export const colors = {
   text: '#14211C',
   muted: '#5F6F68',
   border: '#D8E0DC',
+  chip: '#E6F2ED',
   error: '#B3261E',
 };
